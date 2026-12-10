@@ -393,8 +393,7 @@ void VideoPlayerWinPlugin::HandleMethodCall(
 
     textureId = player->textureId;
     std::shared_ptr<flutter::MethodResult<flutter::EncodableValue>> shared_result = std::move(result);
-    wil::com_ptr<MyPlayerInternal> playerGuard(player);
-    player->OpenURL(wPath, player, m_nativeHWND, headerLines, [=](bool isSuccess) {
+    player->OpenURL(wPath.c_str(), player, m_nativeHWND, headerLines, [=](bool isSuccess) {
       if (isSuccess) {
         auto _player = (MyPlayerInternal*) getPlayerById(textureId, false);
         if (_player == NULL) {
